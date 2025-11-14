@@ -1,28 +1,48 @@
+// Solum Clinic Login UI
+// Purpose: Provides a minimal client-side login experience with basic credential validation
+// and clear inline error reporting. Uses controlled inputs and custom validation (no native form validation).
 import { useState } from "react";
 import "./App.css";
 
+// Demo-only credential store used for client-side verification.
+// In production, authentication must be handled server-side; this array is purely for UI behavior.
 const validUsers = [
   { email: "test@example.com", password: "Test@1234" },
   { email: "user@solumclinic.com.au", password: "Solum@123" },
 ];
 
 function App() {
+  // Form inputs (controlled components)
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
 
+  // Field-specific validation messages; rendered inline under inputs for clarity.
   const [emailError, setEmailError] = useState("");
   const [passwordError, setPasswordError] = useState("");
+  // Non-field-specific error for credential mismatch after format checks pass.
   const [generalError, setGeneralError] = useState("");
 
+  // Auth state used to switch between login form and welcome view.
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [loggedInEmail, setLoggedInEmail] = useState("");
 
+  // Utility: clear all error messages before a new validation pass.
   const resetErrors = () => {
     setEmailError("");
     setPasswordError("");
     setGeneralError("");
   };
 
+  /**
+   * Validate password complexity rules.
+   * Rules (in order):
+   * - Length between 8 and 16
+   * - At least one uppercase letter
+   * - At least one lowercase letter
+   * - At least one digit
+   * - At least one non-alphanumeric symbol
+   * Returns an empty string when valid, or a user-facing error message otherwise.
+   */
   const validatePassword = (pwd) => {
     if (pwd.length < 8 || pwd.length > 16) {
       return "Password must be between 8 and 16 characters.";
@@ -42,6 +62,16 @@ function App() {
     return "";
   };
 
+  /**
+   * Submit handler: performs ordered validation then credential verification.
+   * Flow:
+   * 1) Prevent default submit and clear prior errors.
+   * 2) Validate email presence and registration.
+   * 3) Validate password format (complexity only).
+   * 4) If both pass, verify password against the registered user.
+   * 5) Set auth state on success, or render appropriate error.
+   * UI notes: Uses noValidate on <form> to rely on custom messages.
+   */
   const handleSubmit = (e) => {
     e.preventDefault();
     resetErrors();
@@ -81,6 +111,9 @@ function App() {
     setLoggedInEmail(user.email);
   };
 
+  /**
+   * Logout handler: resets auth and form state for a fresh session.
+   */
   const handleLogout = () => {
     setIsLoggedIn(false);
     setLoggedInEmail("");
@@ -95,6 +128,7 @@ function App() {
         <div className="card">
           <h1 className="title">Welcome, {loggedInEmail}!</h1>
           <p className="subtitle">You have successfully logged in.</p>
+          {/* Primary action to terminate the session and return to the login form */}
           <button className="primary-button" onClick={handleLogout}>
             Logout
           </button>
@@ -109,6 +143,7 @@ function App() {
         <h1 className="title">Solum Clinic Login</h1>
         <p className="subtitle">Sign in to access your dashboard</p>
 
+        {/* Custom validation messages; native browser validation disabled via noValidate */}
         <form className="form" onSubmit={handleSubmit} noValidate>
           <div className="form-group">
             <label htmlFor="email">Email</label>
@@ -119,6 +154,7 @@ function App() {
               placeholder="you@example.com"
               onChange={(e) => setEmail(e.target.value)}
             />
+            {/* Field-level error for email input */}
             {emailError && <p className="error-text">{emailError}</p>}
           </div>
 
@@ -131,15 +167,19 @@ function App() {
               placeholder="Password"
               onChange={(e) => setPassword(e.target.value)}
             />
+            {/* Field-level error for password format violations */}
             {passwordError && <p className="error-text">{passwordError}</p>}
           </div>
 
+          {/* Cross-field error for credential mismatch */}
           {generalError && <p className="error-text">{generalError}</p>}
 
+          {/* Primary submit action */}
           <button type="submit" className="primary-button">
             Login
           </button>
 
+          {/* Secondary action: placeholder for future recovery flow */}
           <button
             type="button"
             className="link-button"

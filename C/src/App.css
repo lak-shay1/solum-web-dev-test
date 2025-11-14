@@ -1,3 +1,4 @@
+/* Layout: full-viewport centered container with neutral background */
 .app-container {
   min-height: 100vh;
   display: flex;
@@ -7,6 +8,7 @@
   padding: 1rem;
 }
 
+/* Component shell: card panel with elevation and constrained width */
 .card {
   background: #ffffff;
   padding: 2.5rem 2rem;
@@ -17,6 +19,7 @@
   box-sizing: border-box;
 }
 
+/* Typography: primary and secondary headings */
 .title {
   margin: 0 0 0.25rem;
   font-size: 1.8rem;
@@ -30,6 +33,7 @@
   color: #6b7280;
 }
 
+/* Form layout: vertical stacking with consistent spacing */
 .form {
   display: flex;
   flex-direction: column;
@@ -42,12 +46,14 @@
   gap: 0.4rem;
 }
 
+/* Input labels: compact, readable emphasis */
 label {
   font-size: 0.9rem;
   font-weight: 600;
   color: #374151;
 }
 
+/* Inputs: accessible sizing, subtle borders, focus affordance */
 input {
   padding: 0.6rem 0.75rem;
   border-radius: 0.5rem;
@@ -62,6 +68,7 @@ input:focus {
   box-shadow: 0 0 0 1px rgba(79, 70, 229, 0.25);
 }
 
+/* Primary action button: prominent color, subtle interactions */
 .primary-button {
   margin-top: 0.25rem;
   padding: 0.75rem;
@@ -84,6 +91,7 @@ input:focus {
   transform: scale(0.98);
 }
 
+/* Secondary link-style button: low emphasis action */
 .link-button {
   margin-top: 0.5rem;
   background: none;
@@ -96,12 +104,14 @@ input:focus {
   align-self: flex-start;
 }
 
+/* Validation text: compact error messaging aligned with inputs */
 .error-text {
   margin: 0;
   font-size: 0.8rem;
   color: #dc2626;
 }
 
+/* Responsive: tighten paddings and typography on narrow viewports */
 @media (max-width: 480px) {
   .card {
     padding: 2rem 1.5rem;
